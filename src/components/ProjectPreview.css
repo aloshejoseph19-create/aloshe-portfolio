@@ -1,0 +1,447 @@
+.project-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid var(--border-strong);
+  background-color: var(--bg-surface);
+}
+
+.project-preview__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease-stepped-4);
+}
+
+.project-card:hover .project-preview__img {
+  transform: scale(1.04);
+}
+
+/* Retro Cartridge Blueprint Preview when no screenshot is attached */
+.project-preview__blueprint {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background-color: var(--sky-band-2);
+  transition: transform 320ms var(--ease-stepped-4);
+}
+
+.project-card:hover .project-preview__blueprint {
+  transform: translateY(-2px);
+}
+
+.project-preview__blueprint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border-strong) 12%, transparent) 2px, transparent 2px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-strong) 12%, transparent) 2px, transparent 2px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.project-preview__blueprint::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  border-top: 3px solid var(--meadow-deep);
+  background: linear-gradient(
+    to bottom,
+    var(--meadow-top) 0 40%,
+    var(--meadow-mid) 40% 100%
+  );
+  pointer-events: none;
+}
+
+.project-preview__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-pixel-ui);
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-preview__center {
+  position: relative;
+  z-index: 1;
+  margin-inline: 1rem;
+  padding: 0.6rem 0.8rem;
+  background-color: var(--bg-elevated);
+  border: 2px solid var(--border-strong);
+  box-shadow: 3px 3px 0 0 var(--border-strong);
+  font-family: var(--font-pixel);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  max-width: 28ch;
+  line-height: 1.25;
+}
+
+.project-preview__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-pixel-ui);
+  font-size: 0.48rem;
+  color: #fcf9ef;
+  text-shadow: 1px 1px 0 #172038;
+}
+
+/* Trendora Fashions Live Storefront Miniature Preview */
+.trendora-preview {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  color: #0f172a;
+  transition: transform 320ms var(--ease-stepped-4);
+}
+
+[data-theme='dark'] .trendora-preview {
+  background: #181f33;
+  color: #f4eedb;
+}
+
+.project-card:hover .trendora-preview {
+  transform: scale(1.025);
+}
+
+.trendora-preview__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.trendora-preview__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.trendora-preview__dots span {
+  width: 7px;
+  height: 7px;
+  background: var(--bg-subtle);
+}
+
+.trendora-preview__url {
+  font-family: var(--font-pixel-ui);
+  font-size: 0.48rem;
+  letter-spacing: 0.03em;
+  color: var(--bg-primary);
+}
+
+.trendora-preview__badge {
+  font-family: var(--font-pixel-ui);
+  font-size: 0.45rem;
+  letter-spacing: 0.06em;
+  padding: 0.14rem 0.34rem;
+  background: var(--accent-grass);
+  color: #fcf9ef;
+}
+
+.trendora-preview__promo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.6rem;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.56rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.trendora-preview__promo-pill {
+  padding: 0.08rem 0.32rem;
+  background: #e9695b;
+  color: #ffffff;
+  font-family: var(--font-pixel-ui);
+  font-size: 0.42rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.trendora-preview__promo-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.92;
+}
+
+.trendora-preview__viewport {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem 0.8rem;
+  background-color: var(--bg-elevated);
+}
+
+.trendora-preview__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.trendora-preview__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.trendora-preview__wordmark {
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.trendora-preview__submark {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: var(--text-tertiary);
+}
+
+.trendora-preview__nav-links {
+  display: flex;
+  gap: 0.5rem;
+  font-family: var(--font-pixel-ui);
+  font-size: 0.44rem;
+  color: var(--text-tertiary);
+}
+
+.trendora-preview__hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 0.7rem;
+  align-items: center;
+  margin-top: 0.45rem;
+}
+
+.trendora-preview__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.trendora-preview__eyebrow {
+  font-family: var(--font-pixel-ui);
+  font-size: 0.44rem;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.trendora-preview__headline {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.76rem, 1.35vw, 0.96rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.trendora-preview__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.1rem;
+}
+
+.trendora-preview__chips span {
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  padding: 0.1rem 0.3rem;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+}
+
+.trendora-preview__card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: 3px 3px 0 0 var(--border-strong);
+  transition: transform 240ms var(--ease-stepped-2);
+}
+
+.project-card:hover .trendora-preview__card {
+  transform: translate(-2px, -2px);
+}
+
+.trendora-preview__card-swatch {
+  position: relative;
+  height: 44px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bg-surface) 0 12px,
+    var(--accent-soft) 12px 24px
+  );
+  border-bottom: 2px solid var(--border-strong);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0.25rem;
+}
+
+.trendora-preview__tag {
+  font-family: var(--font-pixel-ui);
+  font-size: 0.42rem;
+  text-transform: uppercase;
+  padding: 0.1rem 0.28rem;
+  background: #e9695b;
+  color: #ffffff;
+}
+
+.trendora-preview__card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.32rem 0.42rem;
+}
+
+.trendora-preview__card-title {
+  font-size: 0.52rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trendora-preview__card-price {
+  font-family: var(--font-pixel-ui);
+  font-size: 0.48rem;
+  color: var(--accent-grass);
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .project-preview {
+    border-width: 2px;
+  }
+
+  .project-preview__top {
+    font-size: 0.36rem;
+    padding: 0.24rem 0.35rem;
+  }
+
+  .project-preview__center {
+    margin-inline: 0.35rem;
+    padding: 0.28rem 0.38rem;
+    border-width: 1.5px;
+    box-shadow: 2px 2px 0 0 var(--border-strong);
+    font-size: 0.62rem;
+    line-height: 1.18;
+  }
+
+  .project-preview__bottom {
+    font-size: 0.34rem;
+    padding: 0.22rem 0.35rem;
+  }
+
+  .trendora-preview__chrome {
+    padding: 0.2rem 0.35rem;
+  }
+
+  .trendora-preview__dots span {
+    width: 4px;
+    height: 4px;
+  }
+
+  .trendora-preview__url {
+    font-size: 0.34rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .trendora-preview__badge {
+    font-size: 0.32rem;
+    padding: 0.08rem 0.2rem;
+  }
+
+  .trendora-preview__promo {
+    display: none;
+  }
+
+  .trendora-preview__viewport {
+    padding: 0.32rem 0.4rem;
+  }
+
+  .trendora-preview__nav {
+    padding-bottom: 0.2rem;
+  }
+
+  .trendora-preview__wordmark {
+    font-size: 0.56rem;
+  }
+
+  .trendora-preview__submark,
+  .trendora-preview__nav-links,
+  .trendora-preview__chips {
+    display: none;
+  }
+
+  .trendora-preview__hero {
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 0.35rem;
+    margin-top: 0.22rem;
+  }
+
+  .trendora-preview__eyebrow {
+    font-size: 0.32rem;
+  }
+
+  .trendora-preview__headline {
+    font-size: 0.54rem;
+    line-height: 1.15;
+  }
+
+  .trendora-preview__card-swatch {
+    height: 22px;
+    padding: 0.12rem;
+  }
+
+  .trendora-preview__tag {
+    font-size: 0.3rem;
+    padding: 0.04rem 0.14rem;
+  }
+
+  .trendora-preview__card-meta {
+    padding: 0.18rem 0.24rem;
+  }
+
+  .trendora-preview__card-title,
+  .trendora-preview__card-price {
+    font-size: 0.38rem;
+  }
+}

@@ -1,0 +1,35 @@
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-backdrop__pixel-grid {
+  position: absolute;
+  inset: -16px;
+  opacity: 0.34;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border-subtle) 45%, transparent) 2px, transparent 2px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-subtle) 45%, transparent) 2px, transparent 2px);
+  background-size: 48px 48px;
+  transition: transform 220ms steps(3, end);
+}
+
+.ambient-backdrop__scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--text-primary) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-backdrop__pixel-grid {
+    transform: none !important;
+  }
+}

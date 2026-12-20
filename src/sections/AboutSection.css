@@ -1,0 +1,108 @@
+.about-lead {
+  padding: 1.15rem 1.35rem;
+  background-color: var(--bg-elevated);
+  border: 3px solid var(--border-strong);
+  border-left-width: 8px;
+  border-left-color: var(--accent-grass);
+  box-shadow: var(--px-shadow);
+  font-family: var(--font-pixel);
+  font-size: clamp(1rem, 1.75vw, 1.28rem);
+  line-height: 1.45;
+  color: var(--text-primary);
+  max-width: 58ch;
+  margin-bottom: 2.25rem;
+}
+
+.about-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 700px) {
+  .about-blocks {
+    gap: 1.65rem;
+  }
+}
+
+.about-block:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.about-block {
+  position: relative;
+  padding: 1.25rem 1.3rem 1.35rem;
+  background-color: var(--bg-elevated);
+  border: 3px solid var(--border-strong);
+  box-shadow: var(--px-shadow-sm);
+  transition:
+    transform var(--duration-fast) var(--ease-stepped-2),
+    box-shadow var(--duration-fast) var(--ease-stepped-2);
+}
+
+.about-block:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--border-strong);
+}
+
+.about-block__rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transition: background-color var(--duration-fast) var(--ease-stepped-2);
+}
+
+.about-block:hover .about-block__rule {
+  background-color: var(--accent-grass);
+}
+
+.about-block__heading {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-top: 0.3rem;
+  margin-bottom: 0.65rem;
+}
+
+.about-block:hover .about-block__heading {
+  color: var(--accent);
+}
+
+.about-block__body {
+  font-size: 0.88rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 639px) {
+  .about-lead {
+    padding: 0.85rem 0.95rem;
+    border-width: 2px;
+    border-left-width: 6px;
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-block {
+    padding: 0.85rem 0.7rem 0.9rem;
+    border-width: 2px;
+  }
+
+  .about-block__heading {
+    font-size: 0.78rem;
+    line-height: 1.22;
+    margin-bottom: 0.4rem;
+  }
+
+  .about-block__body {
+    font-size: 0.72rem;
+    line-height: 1.52;
+  }
+}

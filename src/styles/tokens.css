@@ -1,0 +1,136 @@
+:root {
+  /* Palette — 16-bit Parchment, Sky, Meadow & Navy Ink (Light Default) */
+  --bg-primary: #f6f0dc;
+  --bg-surface: #ece2c6;
+  --bg-elevated: #fcf9ef;
+  --bg-subtle: #dfd2b0;
+
+  --text-primary: #172038;
+  --text-secondary: #39445e;
+  --text-tertiary: #646c80;
+
+  --border-subtle: #b7aa89;
+  --border-strong: #172038;
+
+  /* Retro World Accents */
+  --accent: #255d8f;
+  --accent-hover: #194369;
+  --accent-soft: #dce8f2;
+  --accent-grass: #3f8233;
+  --accent-grass-hover: #2f6526;
+  --accent-gold: #d98829;
+  --accent-clay: #b55436;
+
+  /* Sky & Landscape Tokens (Daylight Meadow) */
+  --sky-band-1: #6fb2e2;
+  --sky-band-2: #8ec7ee;
+  --sky-band-3: #b3dcf7;
+  --sky-band-4: #d6eefc;
+  --cloud-fill: #fcf9ef;
+  --cloud-shade: #d5e6f4;
+  --sun-fill: #ffe270;
+  --mountain-far: #5e84a8;
+  --mountain-far-snow: #eef6fc;
+  --mountain-mid: #3e6485;
+  --mountain-mid-shade: #2d4c68;
+  --hill-back: #4f8c3d;
+  --meadow-top: #64aa47;
+  --meadow-mid: #488633;
+  --meadow-deep: #326425;
+  --earth-soil: #6f4c36;
+
+  /* Semantic pixel tags */
+  --tag-client-bg: #d9ecd4;
+  --tag-client-text: #1f5425;
+  --tag-placeholder-bg: #f3e4bd;
+  --tag-placeholder-text: #6e4f16;
+
+  /* Typography — Pixel Display, Pixel UI, Readable Mono */
+  --font-pixel: 'Silkscreen', 'Press Start 2P', monospace;
+  --font-pixel-ui: 'Press Start 2P', 'Silkscreen', monospace;
+  --font-serif: var(--font-pixel);
+  --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1160px;
+  --gutter: clamp(0.75rem, 3.2vw, 2.5rem);
+  --section-space: clamp(2.5rem, 6.5vw, 6.25rem);
+  --header-height: 4.75rem;
+
+  /* Sharp Pixel Geometry */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --px-border: 3px;
+  --px-shadow: 4px 4px 0 0 var(--border-strong);
+  --px-shadow-sm: 3px 3px 0 0 var(--border-strong);
+
+  /* Stepped Retro Transitions */
+  --ease-editorial: steps(4, end);
+  --ease-stepped-2: steps(2, end);
+  --ease-stepped-4: steps(4, end);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+}
+
+[data-theme='dark'] {
+  /* Palette — Nightfall Valley & CRT Navy */
+  --bg-primary: #111522;
+  --bg-surface: #181f33;
+  --bg-elevated: #202942;
+  --bg-subtle: #2b3656;
+
+  --text-primary: #f4eedb;
+  --text-secondary: #bec6da;
+  --text-tertiary: #8490ad;
+
+  --border-subtle: #3b486d;
+  --border-strong: #e8e0c5;
+
+  --accent: #73b4e8;
+  --accent-hover: #9bcbf1;
+  --accent-soft: #1c2e4a;
+  --accent-grass: #5cb34d;
+  --accent-grass-hover: #73ca64;
+  --accent-gold: #f0b24b;
+  --accent-clay: #de7859;
+
+  /* Sky & Landscape Tokens (Starlit Night Meadow) */
+  --sky-band-1: #0c1224;
+  --sky-band-2: #121c36;
+  --sky-band-3: #1b294c;
+  --sky-band-4: #253864;
+  --cloud-fill: #324570;
+  --cloud-shade: #233255;
+  --sun-fill: #f6e7a8;
+  --mountain-far: #1a2747;
+  --mountain-far-snow: #6e85b3;
+  --mountain-mid: #141e38;
+  --mountain-mid-shade: #0e1629;
+  --hill-back: #265132;
+  --meadow-top: #346f3d;
+  --meadow-mid: #275430;
+  --meadow-deep: #1b3d23;
+  --earth-soil: #3d2c24;
+
+  --tag-client-bg: #1c3a27;
+  --tag-client-text: #8cd495;
+  --tag-placeholder-bg: #362d1a;
+  --tag-placeholder-text: #e8c474;
+
+  --px-shadow: 4px 4px 0 0 #070910;
+  --px-shadow-sm: 3px 3px 0 0 #070910;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --header-height: 4rem;
+    --px-shadow: 3px 3px 0 0 var(--border-strong);
+    --px-shadow-sm: 2px 2px 0 0 var(--border-strong);
+  }
+
+  [data-theme='dark'] {
+    --px-shadow: 3px 3px 0 0 #070910;
+    --px-shadow-sm: 2px 2px 0 0 #070910;
+  }
+}

@@ -1,0 +1,122 @@
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 680px) {
+  .skills-grid {
+    gap: 1.75rem;
+  }
+}
+
+.skill-group {
+  border: 3px solid var(--border-strong);
+  padding: 1.35rem;
+  background-color: var(--bg-elevated);
+  box-shadow: var(--px-shadow);
+  transform-origin: top center;
+  transition: box-shadow var(--duration-fast) var(--ease-stepped-2);
+}
+
+.skill-group:hover {
+  box-shadow: 6px 6px 0 0 var(--border-strong);
+}
+
+.skill-group__title {
+  font-family: var(--font-pixel);
+  font-size: 1.12rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.skill-group__summary {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 1.1rem;
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skill-list__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 2px dashed var(--border-subtle);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition:
+    padding-left 140ms var(--ease-stepped-2),
+    color var(--duration-fast) var(--ease-stepped-2);
+}
+
+.skill-list__item:hover {
+  padding-left: 0.4rem;
+  color: var(--accent);
+}
+
+.skill-list__item:hover .skill-list__context {
+  border-color: var(--border-strong);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.skill-list__context {
+  font-family: var(--font-pixel-ui);
+  font-size: 0.48rem;
+  padding: 0.2rem 0.4rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  text-align: right;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-stepped-2),
+    color var(--duration-fast) var(--ease-stepped-2);
+}
+
+@media (max-width: 639px) {
+  .skill-group {
+    padding: 0.75rem 0.65rem;
+    border-width: 2px;
+  }
+
+  .skill-group__title {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  .skill-group__summary {
+    font-size: 0.68rem;
+    line-height: 1.44;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-list {
+    gap: 0.4rem;
+  }
+
+  .skill-list__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.22rem;
+    padding-top: 0.4rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .skill-list__context {
+    font-size: 0.42rem;
+    text-align: left;
+  }
+}

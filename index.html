@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aloshe Joseph — Personal Digital Presence</title>
+    <meta
+      name="description"
+      content="Personal website, project archive, and ongoing learning journey of Aloshe Joseph — BCA student in Artificial Intelligence & Machine Learning, exploring software development, web technologies, and UI/UX design."
+    />
+    <meta name="author" content="Aloshe Joseph" />
+    <meta name="theme-color" content="#78bce8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111521" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph / Social Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aloshe Joseph — Personal Digital Presence" />
+    <meta
+      property="og:description"
+      content="Personal website, project archive, and learning journey of Aloshe Joseph."
+    />
+
+    <!-- Favicon (minimal inline pixel monogram) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23172038'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%2364aa47' stroke-width='4'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f6f0dc' font-family='monospace' font-weight='bold' font-size='26' letter-spacing='1'%3EAJ%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Prevent light/dark theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('aj-theme-preference');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Retro Pixel Typography: Silkscreen (pixel display), Press Start 2P (pixel UI), JetBrains Mono (readable body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
