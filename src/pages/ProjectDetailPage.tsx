@@ -7,6 +7,7 @@ import { PageTransition } from '../components/PageTransition';
 import { ProjectPreview } from '../components/ProjectPreview';
 import { projectsData } from '../data/projects';
 import { siteConfig } from '../data/site';
+import { DEFAULT_SEO, useDocumentMeta } from '../hooks/useDocumentMeta';
 import { EASE_EDITORIAL, SPRING_SNAPPY, VIEWPORT_ITEM } from '../motion/presets';
 import './ProjectDetailPage.css';
 
@@ -17,17 +18,25 @@ export function ProjectDetailPage() {
   const projectIndex = projectsData.findIndex((p) => p.slug === slug);
   const project = projectIndex >= 0 ? projectsData[projectIndex] : undefined;
 
+  useDocumentMeta(
+    project
+      ? {
+          title: `${project.title} — ${siteConfig.name}`,
+          description: project.summary,
+          canonicalPath: `/projects/${project.slug}`,
+          robots: project.isPlaceholder ? 'noindex, follow' : 'index, follow',
+        }
+      : {
+          title: `Project Not Found — ${siteConfig.name}`,
+          description: DEFAULT_SEO.description,
+          canonicalPath: '/',
+          robots: 'noindex, follow',
+        },
+  );
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    if (project) {
-      document.title = `${project.title} — ${siteConfig.name}`;
-    } else {
-      document.title = `Project Not Found — ${siteConfig.name}`;
-    }
-    return () => {
-      document.title = `${siteConfig.name} — Personal Digital Presence`;
-    };
-  }, [project]);
+  }, [slug]);
 
   if (!project) {
     return (

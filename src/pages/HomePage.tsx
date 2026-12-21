@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { EditorialMarquee } from '../components/EditorialMarquee';
 import { PageTransition } from '../components/PageTransition';
+import { DEFAULT_SEO, useDocumentMeta } from '../hooks/useDocumentMeta';
 import { AboutSection } from '../sections/AboutSection';
 import { ContactSection } from '../sections/ContactSection';
 import { ExperienceSection } from '../sections/ExperienceSection';
@@ -12,6 +13,8 @@ import { SkillsSection } from '../sections/SkillsSection';
 
 export function HomePage() {
   const location = useLocation();
+
+  useDocumentMeta(DEFAULT_SEO);
 
   useEffect(() => {
     if (!location.hash) return;
